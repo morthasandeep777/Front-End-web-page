@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Single Page Website | Minor Project </title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            box-sizing: border-box;
+        }
+
+        header {
+            background-color: #f8f8f8;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            background-color: green;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            background-color: rgb(236, 242, 244);
+            padding: 5px 15px;
+            border-radius: 25px;
+        }
+
+        .logo img {
+            height: 70px;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #bdee0a;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #007bff;
+        }
+
+        main {
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 40px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        .hero {
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero .tagline {
+            color: #666;
+            font-style: italic;
+        }
+
+        .products-section h2,
+        .company-info-section h2,
+        .team-section h2,
+        .contact-section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .product-slider {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-images {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .product-images img {
+            width: 100%;
+            flex-shrink: 0;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 10px;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .slider-btn:hover {
+            opacity: 1;
+        }
+
+        .prev-btn {
+            left: 10px;
+        }
+
+        .next-btn {
+            right: 10px;
+        }
+
+        .company-info-section .company-details {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .company-info-section .company-image {
+            max-width: 150px;
+        }
+
+        .company-info-section .company-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        .company-info-section .company-text h2 {
+            text-align: left;
+        }
+
+        .company-info-section .special-features h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .company-info-section .features-list {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .company-info-section .feature-item {
+            text-align: center;
+            margin: 15px;
+        }
+
+        .company-info-section .feature-item img {
+            height: 50px;
+            margin-bottom: 5px;
+        }
+
+        .team-section {
+            background-color: #f8f8f8;
+        }
+
+        .team-section h2 {
+            color: #333;
+        }
+
+        .team-section .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .team-section .team-member {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .team-section .team-member img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .team-section .team-member h3 {
+            margin-top: 0;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .team-section .team-member p {
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .contact-section {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .contact-section h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .contact-section p {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 10px;
+            }
+
+            .logo {
+                margin-bottom: 10px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            .company-info-section .company-details {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .company-info-section .company-image {
+                max-width: 100%;
+                margin-bottom: 20px;
+            }
+
+            .company-info-section .company-text h2 {
+                text-align: center;
+            }
+
+            .company-info-section .features-list {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .team-section .team-members {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="vendor/sandy cricketware logo.png" alt="BRAND Logo">
+            </div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <h1>Welcome to SANDY cricketware  - Your Cricket Info Hub</h1>
+            <p class="tagline">Get all the cricket updates you need!</p>
+        </section>
+
+        <section id="products" class="products-section">
+            <h2>Our Products</h2>
+            <div class="product-slider">
+                <div class="product-images">
+                    <img src="vendor/kit image.jpg" alt="Product 1">
+                    <img src="vendor/ball image.jpg" alt="Product 2">
+                    <img src="vendor/bat image.jpg" alt="Product 3">
+                </div>
+                <button class="slider-btn prev-btn" onclick="prevProduct()">&#10094;</button>
+                <button class="slider-btn next-btn" onclick="nextProduct()">&#10095;</button>
+            </div>
+        </section>
+
+        <section id="about" class="company-info-section">
+            <div class="company-details">
+                <div class="company-image">
+                    <img src="vendor/sandy cricketware logo.png" alt="Company Image">
+                </div>
+                <div class="company-text">
+                    <h2>About SANDY - Cricket Info</h2>
+                    <p>Welcome to Sandy Cricket ware, the ultimate destination for cricket lovers and players of all levels. We offer a wide range of top-quality cricket equipment, including bats, balls, gloves, pads, helmets, and apparel designed to enhance your performance on the field. Our products are carefully selected from trusted brands to ensure durability, comfort, and style. Whether you're just starting out or competing professionally, our knowledgeable staff is here to guide you in choosing the perfect gear tailored to your needs. At Sandy Cricket ware, we are passionate about the game and committed to helping you play your best every time you step onto the pitch.</p>
+                </div>
+            </div>
+
+            <div class="special-features">
+                <h2>What's Special About Us</h2>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <img src="vendor/high quality logo.png" alt="High Quality">
+                        <p>High Quality</p>
+                    </div>
+                    <div class="feature-item">
+                        <img src="vendor/customer friendly logo.png" alt="Customer Friendly">
+                        <p>Customer Friendly</p>
+                    </div>
+                    <div class="feature-item">
+                        <img src="vendor/multiple products logo.png" alt="Multiple Products">
+                        <p>Multiple Products</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="team" class="team-section">
+            <h2>Our Innovative Team</h2>
+            <div class="team-members">
+                <div class="team-member">
+                    <img src="vendor/member1.jpg" alt="Team Member 1">
+                    <h3>M.Sandeep</h3>
+                    <p>ID: SCW001</p>
+                    <p>QUALITY ANALYST</p>
+                </div>
+                <div class="team-member">
+                    <img src="vendor/member2.jpg" alt="Team Member 2">
+                    <h3>M.Harini</h3>
+                    <p>ID: SCW002</p>
+                    <p>MANAGER</p>
+                </div>
+                <div class="team-member">
+                    <img src="vendor/member 3.webp" alt="Team Member 3">
+                    <h3>M.James</h3>
+                    <p>ID: SCW003</p>
+                    <p>EXECUTIVE MANAGER</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="contact-section">
+        <h2>Contact Us</h2>
+        <p>Email: info@sandycricket.com</p>
+        <p>Contact No.: +91 9876543210</p>
+        <p>Address: 123 Cricket Avenue, Kakinada, Andhra Pradesh, India</p>
+    </footer>
+
+    <script>
+        const productImages = document.querySelector('.product-images');
+        const imageWidth = () => document.querySelector('.product-images img')?.offsetWidth || 0;
+        let currentIndex = 0;
+
+        function nextProduct() {
+            if (currentIndex < productImages.children.length - 1) {
+                currentIndex++;
+            } else {
+                currentIndex = 0;
+            }
+            updateSlider();
+        }
+
+        function prevProduct() {
+            if (currentIndex > 0) {
+                currentIndex--;
+            } else {
+                currentIndex = productImages.children.length - 1;
+            }
+            updateSlider();
+        }
+
+        function updateSlider() {
+            const translateValue = -currentIndex * imageWidth();
+            productImages.style.transform = `translateX(${translateValue}px)`;
+        }
+
+        window.addEventListener('load', updateSlider);
+        window.addEventListener('resize', updateSlider);
+    </script>
+</body>
+</html>
